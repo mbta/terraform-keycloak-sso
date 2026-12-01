@@ -47,6 +47,18 @@ variable "db_username" {
   description = "Keycloak database username"
 }
 
+variable "db_identifier" {
+  type        = string
+  description = "(optional) Database identifier to ensure database instances are distinct"
+  default     = null
+}
+
+variable "snapshot_identifier" {
+  type        = string
+  description = "(optional) Snapshot identifier for rolling back the database"
+  default     = null
+}
+
 variable "ecr_keycloak_image_url" {
   type        = string
   description = "(optional) ECR Keycloak Image location. Defaults to creating a new ECR repo"

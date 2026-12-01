@@ -125,7 +125,7 @@ resource "aws_db_option_group" "rds-mariadb-og-2" {
 
 resource "aws_db_instance" "keycloak-database-engine" {
   db_name                     = var.db_name
-  identifier                  = "keycloak-${var.environment}"
+  identifier                  = try(var.db_identifier, "keycloak-${var.environment}")
   allocated_storage           = 20
   max_allocated_storage       = 100
   engine                      = "mariadb"
@@ -146,6 +146,7 @@ resource "aws_db_instance" "keycloak-database-engine" {
   copy_tags_to_snapshot       = true
   deletion_protection         = !var.is_temporary
   allow_major_version_upgrade = var.allow_major_version_upgrade
+  snapshot_identifier         = var.snapshot_identifier
 
   # this value leaks into state and thus should be changed on creation.
   # any changes are ignored by the lifecycle policy below.
