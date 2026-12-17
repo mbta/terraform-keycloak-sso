@@ -100,7 +100,7 @@ resource "aws_ecs_task_definition" "keycloak-ecs-taskdef" {
         {"name":"KC_HOSTNAME_ADMIN", "value":"https://${local.admin_hostname}/auth"},
         {"name":"KC_HOSTNAME_STRICT", "value":"true"},
         {"name":"KC_HTTP_ENABLED", "value":"true"},
-        {"name":"KC_LOG_LEVEL", "value":"INFO,cz.integsoft:DEBUG,org.infinispan:DEBUG,org.jgroups:DEBUG"},
+        {"name":"KC_LOG_LEVEL", "value":"INFO,org.mbta:DEBUG,org.infinispan:DEBUG,org.jgroups:DEBUG"},
         {"name":"KC_HEALTH_ENABLED", "value":"true"},
         {"name":"JAVA_OPTS_APPEND", "value":"-Xmx${local.keycloak_java_memory}m -DawsRegion=${var.aws_region} -DawsJmsQueues=${var.aws_jms_queues} -XX:-UseBASE64Intrinsics"},
         {"name":"KC_PROXY_HEADERS", "value":"xforwarded"},
